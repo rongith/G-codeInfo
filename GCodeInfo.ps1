@@ -36,6 +36,7 @@ function Get-GCodeParameters {
     $reader = [System.IO.StreamReader]::new($Path, [System.Text.Encoding]::UTF8, $true)
     $inThumbnail = $false
     $inConfig = $false
+    $foundConfig = $false
     $headerEnded = $false
     try {
         $lineNumber = 0
@@ -80,6 +81,7 @@ function Get-GCodeParameters {
 
             if ($trimmed -match '^;\s*prusaslicer_config\s*=\s*begin\s*$') {
                 $inConfig = $true
+                $foundConfig = $true
                 continue
             }
             if ($trimmed -match '^;\s*prusaslicer_config\s*=\s*end\s*$') {
@@ -120,7 +122,9 @@ function Get-GCodeParameters {
     finally {
         $reader.Dispose()
     }
-    foreach ($parameter in $headerParameters) { $parameters.Add($parameter) }
+    if (-not $foundConfig) {
+        foreach ($parameter in $headerParameters) { $parameters.Add($parameter) }
+    }
     return [pscustomobject]@{
         Parameters = $parameters.ToArray()
         Thumbnail  = $bestThumbnail
