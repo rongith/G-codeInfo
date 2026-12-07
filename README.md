@@ -20,7 +20,7 @@ GCodeInfo reads the complete `prusaslicer_config` block, even when it appears at
 
 The largest embedded thumbnail appears in the upper-right corner. A compact filter sits directly above the full-width parameter table. The table is sorted by name. Press `Ctrl+A` while the table has focus to select all rows; **Copy selected** copies only selected rows. The initial window height adapts to the number of parameters.
 
-The interface language follows the Windows UI language when a matching translation is available; English is the fallback. Translation files are stored one per language in the `Translations` folder (for example, `Translations/en.psd1` and `Translations/fr.psd1`). To add a language, copy one of those files, translate its entries, and name it with the two-letter language code.
+The interface language follows the Windows UI language when a matching translation is available; English is the fallback. Translation files are stored one per language in the `Translations` folder, including `en.psd1`, `fr.psd1`, and Breton KLT `br.psd1`. To add a language, copy one of those files, translate its entries, and name it with the two-letter language code.
 
 ## Uninstallation
 
