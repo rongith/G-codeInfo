@@ -169,6 +169,7 @@ function Read-TextGCode {
 
     $parameters = [System.Collections.Generic.List[object]]::new()
     $headerParameters = [System.Collections.Generic.List[object]]::new()
+    $trailingParameters = [System.Collections.Generic.List[object]]::new()
     $thumbnailText = [System.Text.StringBuilder]::new()
     $bestThumbnail = $null
     $bestThumbnailArea = 0
@@ -243,6 +244,9 @@ function Read-TextGCode {
                     if ($setting.Name -ne 'objects_info') { $parameters.Add($setting) }
                     continue
                 }
+                if ($setting.Name -match '^[A-Za-z][A-Za-z0-9_]*$') {
+                    $trailingParameters.Add($setting)
+                }
                 if ($printMetadataNames.ContainsKey($setting.Name) -and $setting.Value.Length -gt 0) {
                     $parameters.Add($setting)
                 }
@@ -252,14 +256,27 @@ function Read-TextGCode {
                 continue
             }
 
-            if (-not [string]::IsNullOrWhiteSpace($trimmed)) { $headerEnded = $true }
+            if (-not [string]::IsNullOrWhiteSpace($trimmed)) {
+                $headerEnded = $true
+                # Only settings after the last G-code command form the legacy Slic3r config block.
+                $trailingParameters.Clear()
+            }
         }
     }
     finally {
         $reader.Dispose()
     }
     if (-not $foundConfig) {
-        foreach ($parameter in $headerParameters) { $parameters.Add($parameter) }
+        if ($trailingParameters.Count -gt 0) {
+            $knownNames = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+            foreach ($parameter in $parameters) { [void]$knownNames.Add($parameter.Name) }
+            foreach ($parameter in $trailingParameters) {
+                if ($knownNames.Add($parameter.Name)) { $parameters.Add($parameter) }
+            }
+        }
+        else {
+            foreach ($parameter in $headerParameters) { $parameters.Add($parameter) }
+        }
     }
     return [pscustomobject]@{
         Parameters = $parameters.ToArray()

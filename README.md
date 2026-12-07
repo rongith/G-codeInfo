@@ -1,6 +1,6 @@
 ﻿# GCodeInfo
 
-A Windows application that displays print settings embedded in PrusaSlicer `.gcode` and `.bgcode` files.
+A Windows application that displays print settings embedded in PrusaSlicer `.gcode` and `.bgcode` files, plus legacy `.gcode` files from Prusa's Slic3r.
 
 ## Example window
 
@@ -16,7 +16,7 @@ The installer adds the command to the current Windows user's context menu. If yo
 
 ## Features
 
-GCodeInfo reads the complete `prusaslicer_config` block, even when it appears at the end of a text G-code file. For BGCode, it reads the embedded slicer, printer and print metadata blocks and supports the format's Deflate and Heatshrink compression. It also displays the largest embedded PNG, JPG or QOI thumbnail, while ignoring object geometry data.
+GCodeInfo reads the complete `prusaslicer_config` block or the legacy settings block at the end of a text G-code file. For BGCode, it reads the embedded slicer, printer and print metadata blocks and supports the format's Deflate and Heatshrink compression. It also displays the largest embedded PNG, JPG or QOI thumbnail, while ignoring object geometry data.
 
 The largest embedded thumbnail appears in the upper-right corner. A compact filter sits directly above the full-width parameter table. The table is sorted by name. Press `Ctrl+A` while the table has focus to select all rows; **Copy selected** copies only selected rows. The initial window height adapts to the number of parameters.
 
