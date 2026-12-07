@@ -1,14 +1,15 @@
-﻿$languageCode = [System.Globalization.CultureInfo]::CurrentUICulture.TwoLetterISOLanguageName
-$translationsDirectory = Join-Path $PSScriptRoot 'Translations'
-$translationsPath = Join-Path $translationsDirectory ($languageCode + '.psd1')
-if (-not (Test-Path -LiteralPath $translationsPath -PathType Leaf)) {
-    $translationsPath = Join-Path $translationsDirectory 'en.psd1'
-}
-$ui = Import-PowerShellDataFile -Path $translationsPath
+. (Join-Path $PSScriptRoot 'Lib\Common.ps1')
+$ui = Get-GCodeTranslations
 
-$menuPath = 'HKCU:\Software\Classes\SystemFileAssociations\.gcode\shell\GCodeInfo'
-if (Test-Path -LiteralPath $menuPath) {
-    Remove-Item -LiteralPath $menuPath -Recurse -Force
+$removed = $false
+foreach ($extension in $gcodeExtensions) {
+    $menuPath = Get-GCodeMenuPath -Extension $extension
+    if (Test-Path -LiteralPath $menuPath) {
+        Remove-Item -LiteralPath $menuPath -Recurse -Force
+        $removed = $true
+    }
+}
+if ($removed) {
     Write-Host $ui.RemovedMessage
 }
 else {
