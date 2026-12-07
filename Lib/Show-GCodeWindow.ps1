@@ -80,6 +80,7 @@ $fileValue = [System.Windows.Forms.Label]::new()
 $fileValue.Text = [System.IO.Path]::GetFileName($FilePath)
 $fileValue.AutoSize = $true
 $fileValue.Dock = 'Fill'
+$fileValue.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
 $fileValue.Margin = [System.Windows.Forms.Padding]::new(0, 5, 0, 4)
 $top.Controls.Add($fileValue, 2, 0)
 $filePathTip = [System.Windows.Forms.ToolTip]::new()
@@ -89,6 +90,8 @@ $slicerName = if ([string]::IsNullOrWhiteSpace($Data.SlicerInfo)) { $ui.SlicerUn
 $slicerInfoLabel = [System.Windows.Forms.Label]::new()
 $slicerInfoLabel.Text = $ui.SlicerLabel -f $slicerName
 $slicerInfoLabel.AutoSize = $true
+$slicerInfoLabel.Anchor = 'Left'
+$slicerInfoLabel.TextAlign = [System.Drawing.ContentAlignment]::MiddleLeft
 $slicerInfoLabel.Margin = [System.Windows.Forms.Padding]::new(0, 0, 0, 4)
 $top.Controls.Add($slicerInfoLabel, 2, 1)
 
